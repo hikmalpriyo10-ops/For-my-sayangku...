@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Caroline 🌹</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #0f0710;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 40%,
+        rgba(180, 30, 80, 0.25),
+        transparent 40%),
+        linear-gradient(
+        135deg,
+        #0f0710,
+        #2b0d1b,
+        #120712
+        );
+
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 70px 70px;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+/* =========================
+   PEMBUKA
+========================= */
+
+.intro {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px;
+}
+
+.intro h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    color: #ffb6c9;
+
+    text-shadow:
+        0 0 20px rgba(255,100,150,.5);
+
+    animation: glow 2s infinite alternate;
+}
+
+.intro p {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #e9cbd5;
+}
+
+@keyframes glow {
+
+    from {
+        text-shadow:
+        0 0 10px #ff7096;
+    }
+
+    to {
+        text-shadow:
+        0 0 35px #ff7096;
+    }
+}
+
+.start-button {
+    margin-top: 40px;
+
+    padding: 16px 35px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: #d63362;
+    color: white;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(214,51,98,.4);
+
+    transition: .3s;
+}
+
+.start-button:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   MAIN WEBSITE
+========================= */
+
+.main {
+    display: none;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   BUNGA
+========================= */
+
+.flower-container {
+    position: relative;
+
+    width: 200px;
+    height: 200px;
+
+    margin: 20px auto 50px;
+}
+
+.flower {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 65px;
+    height: 65px;
+
+    margin-left: -32px;
+    margin-top: -32px;
+
+    background: #ff527d;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 30px rgba(255,82,125,.5);
+
+    animation: flowerBloom 2s ease forwards;
+}
+
+.flower:nth-child(1) {
+    transform: translateY(-55px);
+}
+
+.flower:nth-child(2) {
+    transform: translate(52px, -15px);
+}
+
+.flower:nth-child(3) {
+    transform: translate(32px, 45px);
+}
+
+.flower:nth-child(4) {
+    transform: translate(-32px, 45px);
+}
+
+.flower:nth-child(5) {
+    transform: translate(-52px, -15px);
+}
+
+.center {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    background: #ffd166;
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 20px #ffd166;
+}
+
+@keyframes flowerBloom {
+
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =========================
+   JUDUL
+========================= */
+
+.main h2 {
+    font-size: clamp(35px, 7vw, 60px);
+
+    color: #ffb3c6;
+
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #d9b8c4;
+    font-size: 18px;
+}
+
+/* =========================
+   FOTO
+========================= */
+
+.photos {
+
+    max-width: 900px;
+
+    margin: 60px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+
+    padding: 20px;
+}
+
+.photo {
+
+    height: 280px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    background: #321421;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.4);
+
+    transition: .5s;
+}
+
+.photo:hover {
+
+    transform:
+        translateY(-10px)
+        rotate(1deg);
+
+}
+
+.photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+/* =========================
+   SURAT
+========================= */
+
+.letter {
+
+    max-width: 700px;
+
+    margin: 70px auto;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 20px;
+
+    padding: 45px 35px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3);
+
+    backdrop-filter: blur(10px);
+
+}
+
+.letter h3 {
+
+    font-size: 32px;
+
+    color: #ff9eb8;
+
+    margin-bottom: 25px;
+
+}
+
+.letter p {
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    color: #ead9de;
+
+    margin-bottom: 18px;
+
+}
+
+.signature {
+
+    margin-top: 35px;
+
+    text-align: right;
+
+    color: #ff9eb8;
+
+    font-size: 20px;
+
+}
+
+/* =========================
+   MUSIK
+========================= */
+
+.music {
+
+    margin: 40px auto;
+
+}
+
+.music button {
+
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #ff527d;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.music button:hover {
+
+    transform: scale(1.08);
+
+}
+
+/* =========================
+   PESAN AKHIR
+========================= */
+
+.final {
+
+    margin: 80px auto 30px;
+
+    max-width: 700px;
+
+}
+
+.final h2 {
+
+    color: #ff9eb8;
+
+    font-size: 42px;
+
+}
+
+.final p {
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    line-height: 1.8;
+
+    color: #ead9de;
+
+}
+
+/* =========================
+   HEART
+========================= */
+
+.heart {
+
+    position: fixed;
+
+    top: -30px;
+
+    z-index: 100;
+
+    pointer-events: none;
+
+    animation:
+        falling linear forwards;
+
+}
+
+@keyframes falling {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .letter {
+
+        padding: 30px 22px;
+
+    }
+
+    .letter p {
+
+        font-size: 16px;
+
+    }
+
+    .photo {
+
+        height: 250px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="background"></div>
+<div class="stars"></div>
+
+
+<!-- =========================
+     HALAMAN PEMBUKA
+========================= -->
+
+<section class="intro" id="intro">
+
+    <h1>🌹 Caroline</h1>
+
+    <p>
+        Aku punya sesuatu yang ingin aku berikan kepadamu...
+    </p>
+
+    <button
+        class="start-button"
+        onclick="openWebsite()">
+
+        💌 Buka Surprise
+
+    </button>
+
+</section>
+
+
+
+<!-- =========================
+     WEBSITE UTAMA
+========================= -->
+
+<section class="main" id="main">
+
+
+    <!-- BUNGA -->
+
+    <div class="flower-container">
+
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+        <div class="flower"></div>
+
+        <div class="center"></div>
+
+    </div>
+
+
+    <h2>Untuk Caroline ❤️</h2>
+
+    <p class="subtitle">
+        Seseorang yang membuat hari-hariku menjadi lebih berarti.
+    </p>
+
+
+
+    <!-- =========================
+         FOTO KALIAN
+    ========================= -->
+
+    <div class="photos">
+
+        <div class="photo">
+
+            <img src="./Foto%201.jpeg" alt="Foto kita" onerror="this.alt='Foto 1 tidak ditemukan'">
+
+        </div>
+
+
+        <div class="photo">
+
+            <img src="./Foto%202.jpeg" alt="Foto kita" onerror="this.alt='Foto 2 tidak ditemukan'">
+
+        </div>
+
+
+        <div class="photo">
+
+            <img src="./foto%203.jpeg" alt="Foto kita" onerror="this.alt='Foto 3 tidak ditemukan'">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         MUSIK
+    ========================= -->
+
+    <div class="music">
+
+        <audio id="song">
+
+            <source
+                src="who-knows.mp3"
+                type="audio/mpeg">
+
+        </audio>
+
+
+        <button onclick="toggleMusic()">
+
+            🎵 Putar Musik
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SURAT
+    ========================= -->
+
+    <div class="letter">
+
+        <h3>
+            💌 Sebuah Pesan Untukmu
+        </h3>
+
+
+        <p>
+            Hai Caroline...
+        </p>
+
+
+        <p>
+            Kalau kamu sampai membaca bagian ini,
+            berarti surprise kecil ini berhasil aku
+            berikan untukmu.
+        </p>
+
+
+        <p>
+            Aku membuat ini bukan karena aku bisa
+            membuat website yang hebat, tetapi karena
+            aku ingin memberikan sesuatu yang dibuat
+            khusus untukmu.
+        </p>
+
+
+        <p>
+            Aku ingin kamu tahu bahwa kamu adalah
+            seseorang yang sangat berarti bagiku.
+        </p>
+
+
+        <p>
+            Mungkin aku tidak selalu sempurna.
+            Mungkin terkadang aku melakukan kesalahan,
+            mengatakan sesuatu yang salah, atau membuatmu
+            kecewa.
+        </p>
+
+
+        <p>
+            Tapi satu hal yang ingin kamu tahu:
+            aku selalu ingin belajar menjadi lebih baik.
+        </p>
+
+
+        <p>
+            Terima kasih karena sudah hadir dalam hidupku.
+            Terima kasih untuk semua cerita, tawa,
+            perhatian, dan waktu yang sudah kita lewati.
+        </p>
+
+
+        <p>
+            Semoga sebanyak apa pun masalah yang datang,
+            kita selalu bisa menemukan jalan untuk kembali
+            tersenyum bersama.
+        </p>
+
+
+        <p>
+            Dan kalau suatu hari kamu merasa dunia sedang
+            tidak berpihak kepadamu, semoga kamu ingat
+            bahwa ada seseorang yang selalu ingin melihatmu
+            bahagia.
+        </p>
+
+
+        <div class="signature">
+
+            Dengan penuh cinta,
+
+            <br>
+
+            <strong>
+                Hikmal ❤️
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         PESAN AKHIR
+    ========================= -->
+
+    <div class="final">
+
+        <h2>
+            🌹 I Love You
+        </h2>
+
+
+        <p>
+            Caroline, terima kasih sudah menjadi
+            bagian dari perjalanan hidupku.
+        </p>
+
+
+        <p>
+            Aku tidak tahu bagaimana cerita kita
+            akan berjalan ke depannya...
+            tapi aku ingin terus membuat kenangan
+            indah bersamamu.
+        </p>
+
+
+        <p>
+            ❤️
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<script>
+
+/* =========================
+   BUKA WEBSITE
+========================= */
+
+function openWebsite() {
+
+    document.getElementById("intro")
+        .style.display = "none";
+
+    document.getElementById("main")
+        .style.display = "block";
+
+    createHearts();
+
+}
+
+
+/* =========================
+   MUSIK
+========================= */
+
+const song =
+    document.getElementById("song");
+
+const musicButton =
+    document.querySelector(".music button");
+
+
+function toggleMusic() {
+
+    if (song.paused) {
+
+        song.play();
+
+        musicButton.innerHTML =
+            "⏸️ Pause Musik";
+
+    } else {
+
+        song.pause();
+
+        musicButton.innerHTML =
+            "🎵 Putar Musik";
+
+    }
+
+}
+
+
+/* =========================
+   HATI JATUH
+========================= */
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className =
+            "heart";
+
+        heart.innerHTML =
+            ["❤️", "💕", "💗", "🌹", "💖"]
+            [Math.floor(Math.random() * 5)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 9000);
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
